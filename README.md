@@ -54,6 +54,17 @@ versions were not tried.
 
 A terminal that ignores a feature may still answer `OK`.
 
+Also seen:
+
+- Kitty removes one animation frame per delete command: the one named
+  (`Delete.frame`), or the first (`Delete.frames`).
+- Kitty answers `OK` to a relative placement made while transmitting, even when
+  the parent does not exist. Place it with `writePlaceImage` to get `ENOPARENT`.
+- Kitty gave no reply to composing onto a frame that does not exist.
+- Ghostty gave no reply to animation commands for an image that does not exist.
+- With an offset in a cell and a size in cells, Kitty shrank the picture by the
+  offset; Ghostty moved it without shrinking.
+
 ## Build and test
 
 ```

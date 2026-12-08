@@ -419,8 +419,13 @@ pub const Delete = union(enum) {
     number: struct { number: u32, placement: ?u32 = null },
     /// Placements under the cursor.
     at_cursor,
-    /// The animation frames of an image.
+    /// An image's animation frames, naming none. Kitty 0.45.0 removes one
+    /// frame per command, here the first; with `free` and no frame left to
+    /// remove, it deletes the image.
     frames: Image,
+    /// One animation frame, numbered from 1. The protocol document does not
+    /// give a key for this; Kitty 0.45.0 reads it from `r` (observed).
+    frame: struct { image: Image, number: u32 },
     /// Placements covering a cell.
     cell: Cell,
     /// Placements covering a cell and having this z-index.
@@ -442,7 +447,7 @@ pub fn writeDelete(w: *Io.Writer, what: Delete, free: bool, quiet: bool, mode: p
         .image => 'i',
         .number => 'n',
         .at_cursor => 'c',
-        .frames => 'f',
+        .frames, .frame => 'f',
         .cell => 'p',
         .cell_z => 'q',
         .id_range => 'r',
@@ -462,6 +467,10 @@ pub fn writeDelete(w: *Io.Writer, what: Delete, free: bool, quiet: bool, mode: p
             if (v.placement) |p| sw.print(",p={d}", .{p}) catch unreachable;
         },
         .frames => |image| image.writeKey(&sw) catch unreachable,
+        .frame => |v| {
+            v.image.writeKey(&sw) catch unreachable;
+            sw.print(",r={d}", .{v.number}) catch unreachable;
+        },
         .cell => |v| sw.print(",x={d},y={d}", .{ v.x, v.y }) catch unreachable,
         .cell_z => |v| sw.print(",x={d},y={d},z={d}", .{ v.x, v.y, v.z }) catch unreachable,
         .id_range => |v| sw.print(",x={d},y={d}", .{ v.first, v.last }) catch unreachable,
@@ -706,6 +715,8 @@ test "every delete form" {
         .{ .{ .number = .{ .number = 3 } }, true, "d=N,I=3" },
         .{ .at_cursor, true, "d=C" },
         .{ .{ .frames = .{ .id = 5 } }, false, "d=f,i=5" },
+        .{ .{ .frame = .{ .image = .{ .id = 5 }, .number = 3 } }, false, "d=f,i=5,r=3" },
+        .{ .{ .frame = .{ .image = .{ .number = 7 }, .number = 2 } }, true, "d=F,I=7,r=2" },
         .{ .{ .cell = .{ .x = 3, .y = 4 } }, false, "d=p,x=3,y=4" },
         .{ .{ .cell_z = .{ .x = 3, .y = 4, .z = -1 } }, true, "d=Q,x=3,y=4,z=-1" },
         .{ .{ .id_range = .{ .first = 2, .last = 9 } }, false, "d=r,x=2,y=9" },

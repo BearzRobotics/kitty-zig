@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (2026-12-08)
+
+- `Delete.frame`: delete one animation frame by number. `Delete.frames` could
+  not name one, and Kitty 0.45.0 then removes only the first. A `switch` over
+  `Delete` needs the new value.
+- README: more of what Kitty 0.45.0 and Ghostty 1.3.1 were seen to do.
+
 ## 0.1.0 (2026-12-08)
 
 - Graphics query, transmission, placement, deletion, replies and tmux
