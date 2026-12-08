@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (not yet released)
+## 0.1.0 (2026-12-08)
 
 - Graphics query, transmission, placement, deletion, replies and tmux
   passthrough, taken from util-terminal.
