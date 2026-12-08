@@ -18,26 +18,50 @@ try kitty.graphics.writeDeleteImage(out, 7, true, .none);
 
 ## Supported
 
-| Part | State |
+Every part of the protocol document as shipped with Kitty 0.45.0.
+
+| Part | In |
 |---|---|
-| Support query | yes |
-| Formats | PNG, RGB, RGBA; zlib data (you compress it) |
-| Transfer | inline in chunks, shared memory (you create the object) |
-| Placement | cells, source rectangle, z-index, cursor movement, placement ids |
-| Deletion | all, or one image by id |
-| Replies | parsed |
-| tmux | passthrough wrapping |
+| Support query | `detect` |
+| Formats: PNG, RGB, RGBA, zlib data (you compress it) | `graphics.Transmit` |
+| Transfer: inline in chunks, file, temporary file, shared memory (you create the file or object) | `graphics.Medium` |
+| Image ids and image numbers | `graphics.Image` |
+| Placement: cells, source rectangle, offset in a cell, z-index, cursor movement, placement ids | `graphics.Placement` |
+| Relative placements | `graphics.Relative` |
+| Unicode placeholders (virtual placements and the cells) | `placeholder` |
+| Deletion, all forms | `graphics.writeDelete` |
+| Animation: frames, playback control, composition | `animation` |
+| Replies | `graphics.parseReply`, `reply.Scanner` |
+| tmux | `passthrough` |
 
-## Not yet supported
+GNU screen passthrough is not implemented.
 
-File and temporary-file transfer, image numbers, pixel offsets inside a cell,
-the other deletion forms, relative placements, Unicode placeholders, animation.
+## What terminals do
+
+Observed with the scenes in `tests/` on Linux, 2026-12-08. Other terminals and
+versions were not tried.
+
+| | Kitty 0.45.0 | Ghostty 1.3.1 |
+|---|---|---|
+| Support query, file, temporary file, shared memory | yes | yes |
+| `size` and `offset` on a file | yes, offset page-aligned | rejected |
+| Image numbers, offset in a cell | yes | yes |
+| Unicode placeholders | yes | yes |
+| Relative placements | yes | ignored: shown at the cursor |
+| Animation | yes | no |
+| Delete by column, row, z-index | yes | yes |
+| Delete by cell, cell and z, cursor, id range | yes | removed more than named |
+
+A terminal that ignores a feature may still answer `OK`.
 
 ## Build and test
 
 ```
 zig build test
+zig build scenes && tests/terminal.py media   # in the terminal to be checked
 ```
+
+The scenes are `detect`, `media`, `frames` and `delete`.
 
 ## License
 
