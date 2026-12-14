@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-12-13)
 
 - Documentation: manual pages for every module in `docs/manpages/`.
 

@@ -196,4 +196,4 @@ LGPL-2.1-or-later with the Simple Library Usage Exception; see `LICENSE`.
 
 # VERSION
 
-Describes kitty-zig as of 0.2.0 plus unreleased documentation changes.
+Describes kitty-zig 0.2.1.
