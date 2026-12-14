@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Documentation: manual pages for every module in `docs/manpages/`.
+
 ## 0.2.0 (2026-12-08)
 
 - `Delete.frame`: delete one animation frame by number. `Delete.frames` could

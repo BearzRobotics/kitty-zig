@@ -65,6 +65,13 @@ Also seen:
 - With an offset in a cell and a size in cells, Kitty shrank the picture by the
   offset; Ghostty moved it without shrinking.
 
+## Documentation
+
+Manual pages (section 3 style, Markdown) are in `docs/manpages/`: start with
+`kitty.3.md`, which links `kitty-graphics.3.md`, `kitty-animation.3.md`,
+`kitty-placeholder.3.md`, `kitty-detect.3.md`, `kitty-reply.3.md`,
+`kitty-passthrough.3.md` and `kitty-escape.3.md`.
+
 ## Build and test
 
 ```
